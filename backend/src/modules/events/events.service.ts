@@ -167,6 +167,7 @@ export interface EventDetailResponseDto extends EventResponseDto {
     type: string;
     allowMultipleScans: boolean;
     requireMainEntry: boolean;
+    parentId: string | null;
   }[];
   schedule: EventScheduleItemDto[];
   speakers: EventSpeakerDto[];
@@ -1092,6 +1093,7 @@ export class EventsService {
             type: true,
             allowMultipleScans: true,
             requireMainEntry: true,
+            parentId: true,
           },
         },
       },
@@ -1212,6 +1214,7 @@ export class EventsService {
         type: c.type,
         allowMultipleScans: c.allowMultipleScans,
         requireMainEntry: c.requireMainEntry,
+        parentId: (c as { parentId?: string | null }).parentId ?? null,
       })),
       schedule,
       speakers,

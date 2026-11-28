@@ -8,6 +8,10 @@ import { SavedProfile } from '../../../core/auth/auth.models';
 import { AttendeeProgressService } from '../../../core/attendee/attendee-progress.service';
 import { TicketProgress } from '../../../core/attendee/attendee-progress.models';
 import { StampCardComponent } from '../../../shared/stamp-card/stamp-card.component';
+import {
+  BoothCheckpointItem,
+  EventBoothsSectionComponent,
+} from '../../../shared/event-booths-section/event-booths-section.component';
 import { environment } from '../../../../environments/environment';
 
 export interface EventScheduleItem {
@@ -54,6 +58,7 @@ export interface EventDetail {
   scheduleDateLabel: string;
   schedule: EventScheduleItem[];
   speakers: EventSpeaker[];
+  checkpoints?: BoothCheckpointItem[];
   bannerImageUrl: string;
   requireStudentId?: boolean;
 }
@@ -61,7 +66,13 @@ export interface EventDetail {
 @Component({
   selector: 'app-event-details',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, StampCardComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    StampCardComponent,
+    EventBoothsSectionComponent,
+  ],
   templateUrl: './event-details.component.html',
   styleUrl: './event-details.component.scss',
   host: { '[class.is-preview]': 'preview()' },
